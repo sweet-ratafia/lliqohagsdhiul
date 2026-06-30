@@ -10,17 +10,8 @@ permissions:
 name: release
 
 jobs:
-  release-please:
-    runs-on: ubuntu-latest
-    outputs:
-      release_created: ${{ steps.release.outputs.release_created }}
-    steps:
-      - id: release
-        uses: googleapis/release-please-action@v5
 
   publish:
-    needs: [release-please]
-    if: ${{ needs.release-please.outputs.release_created }}
     permissions:
       id-token: write
       contents: read
